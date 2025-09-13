@@ -1,0 +1,157 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = QuanLyLuong
+build_property.RootNamespace = QuanLyLuong
+build_property.ProjectDir = D:\AOF\Thực hành LT web\QuanLyLuong\QuanLyLuong\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\AOF\Thực hành LT web\QuanLyLuong\QuanLyLuong
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/BangLuongs/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFuZ0x1b25nc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/BangLuongs/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFuZ0x1b25nc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/BangLuongs/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFuZ0x1b25nc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/BangLuongs/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFuZ0x1b25nc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/BangLuongs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFuZ0x1b25nc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/BaoHiems/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFvSGllbXNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/BaoHiems/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFvSGllbXNcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/BaoHiems/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFvSGllbXNcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/BaoHiems/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFvSGllbXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/BaoHiems/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmFvSGllbXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/ChiTietLuongs/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hpVGlldEx1b25nc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/ChiTietLuongs/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hpVGlldEx1b25nc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/ChiTietLuongs/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hpVGlldEx1b25nc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/ChiTietLuongs/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hpVGlldEx1b25nc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/ChiTietLuongs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hpVGlldEx1b25nc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/NhanViens/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5zXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/NhanViens/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5zXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/NhanViens/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5zXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/NhanViens/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5zXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/NhanViens/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/Reports/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0c1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/Reports/_Payslip.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0c1xfUGF5c2xpcC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/ThueTncns/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGh1ZVRuY25zXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/ThueTncns/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGh1ZVRuY25zXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/ThueTncns/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGh1ZVRuY25zXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/ThueTncns/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGh1ZVRuY25zXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/ThueTncns/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGh1ZVRuY25zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AOF/Thực hành LT web/QuanLyLuong/QuanLyLuong/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-zndjqh5okh

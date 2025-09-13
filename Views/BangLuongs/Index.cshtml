@@ -1,0 +1,50 @@
+﻿@model IEnumerable<QuanLyLuong.Models.BangLuong>
+
+@{
+    ViewData["Title"] = "Bảng Lương";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-cash-stack"></i> Danh sách Bảng Lương
+        </h2>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Thêm Bảng Lương
+        </a>
+    </div>
+
+    <table class="table table-hover table-bordered align-middle shadow-sm rounded">
+        <thead class="table-primary text-center">
+            <tr>
+                <th>Mã Bảng Lương</th>
+                <th>Tháng</th>
+                <th>Năm</th>
+                <th>Ngày Tính Lương</th>
+                <th>Thao Tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-center fw-bold">@item.MaBangLuong</td>
+                    <td class="text-center">@item.Thang</td>
+                    <td class="text-center">@item.Nam</td>
+                    <td class="text-center">@item.NgayTinhLuong.ToString("dd/MM/yyyy")</td>
+                    <td class="text-center">
+                        <a asp-action="Edit" asp-route-id="@item.MaBangLuong" class="btn btn-sm btn-warning me-1">
+                            <i class="bi bi-pencil-square"></i> Sửa
+                        </a>
+                        <a asp-action="Details" asp-route-id="@item.MaBangLuong" class="btn btn-sm btn-info me-1 text-white">
+                            <i class="bi bi-eye-fill"></i> Xem
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.MaBangLuong" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash3-fill"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

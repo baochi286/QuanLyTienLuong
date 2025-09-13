@@ -1,0 +1,84 @@
+﻿@model QuanLyLuong.Models.ChiTietLuong
+
+@{
+    ViewData["Title"] = "Chỉnh sửa Chi Tiết Lương";
+}
+
+<div class="container mt-4">
+    <div class="card shadow rounded">
+        <div class="card-header bg-warning text-dark d-flex align-items-center">
+            <i class="bi bi-pencil-square me-2"></i>
+            <h4 class="mb-0">Chỉnh sửa Chi Tiết Lương</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <input type="hidden" asp-for="MaChiTietLuong" />
+
+                <div class="mb-3">
+                    <label asp-for="MaBangLuong" class="form-label"></label>
+                    <select asp-for="MaBangLuong" class="form-select" asp-items="ViewBag.MaBangLuong"></select>
+                    <span asp-validation-for="MaBangLuong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="MaNv" class="form-label"></label>
+                    <select asp-for="MaNv" class="form-select" asp-items="ViewBag.MaNv"></select>
+                    <span asp-validation-for="MaNv" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LuongCoBan" class="form-label"></label>
+                    <input asp-for="LuongCoBan" class="form-control" />
+                    <span asp-validation-for="LuongCoBan" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhuCap" class="form-label"></label>
+                    <input asp-for="PhuCap" class="form-control" />
+                    <span asp-validation-for="PhuCap" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Thuong" class="form-label"></label>
+                    <input asp-for="Thuong" class="form-control" />
+                    <span asp-validation-for="Thuong" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="KhauTruBhxh" class="form-label"></label>
+                    <input asp-for="KhauTruBhxh" class="form-control" />
+                    <span asp-validation-for="KhauTruBhxh" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="KhauTruThueTncn" class="form-label"></label>
+                    <input asp-for="KhauTruThueTncn" class="form-control" />
+                    <span asp-validation-for="KhauTruThueTncn" class="text-danger"></span>
+                </div>
+
+                @* Tổng lương thường tính toán, không cho sửa trực tiếp *@
+                @*<div class="mb-3">
+                    <label asp-for="TongLuong" class="form-label"></label>
+                    <input asp-for="TongLuong" class="form-control" disabled />
+                </div>*@
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Quay lại
+                    </a>
+                    <button type="submit" class="btn btn-warning text-dark">
+                        <i class="bi bi-save"></i> Lưu thay đổi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

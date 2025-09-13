@@ -1,0 +1,57 @@
+﻿@model QuanLyLuong.Models.ThueTncn
+
+@{
+    ViewData["Title"] = "Chỉnh sửa Thuế TNCN";
+}
+
+<div class="container mt-4">
+    <div class="card shadow rounded">
+        <div class="card-header bg-warning text-dark d-flex align-items-center">
+            <i class="bi bi-pencil-square me-2"></i>
+            <h4 class="mb-0">Chỉnh sửa Thuế TNCN</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input type="hidden" asp-for="MaThue" />
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="MaNv" class="form-label"></label>
+                        <select asp-for="MaNv" class="form-select" asp-items="ViewBag.MaNv">
+                            <option value="">-- Chọn nhân viên --</option>
+                        </select>
+                        <span asp-validation-for="MaNv" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="ThueSuat" class="form-label"></label>
+                        <input asp-for="ThueSuat" class="form-control" placeholder="Nhập thuế suất (%)" />
+                        <span asp-validation-for="ThueSuat" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="SoTienKhauTru" class="form-label"></label>
+                        <input asp-for="SoTienKhauTru" class="form-control" placeholder="Nhập số tiền khấu trừ" />
+                        <span asp-validation-for="SoTienKhauTru" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Quay lại
+                    </a>
+                    <button type="submit" class="btn btn-warning text-dark">
+                        <i class="bi bi-save"></i> Lưu thay đổi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

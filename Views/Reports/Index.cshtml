@@ -1,0 +1,233 @@
+﻿﻿@{
+ViewData["Title"] = "Báo cáo & Dashboard";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" />
+
+<div class="container-fluid mt-3">
+	<h2>@ViewData["Title"]</h2>
+
+	<!-- Tabs -->
+	<ul class="nav nav-tabs" id="reportsTab" role="tablist">
+		<li class="nav-item" role="presentation">
+			<button class="nav-link active" id="payslip-tab" data-bs-toggle="tab" data-bs-target="#payslip" type="button" role="tab">Phiếu lương cá nhân</button>
+		</li>
+		<li class="nav-item" role="presentation">
+			<button class="nav-link" id="monthly-tab" data-bs-toggle="tab" data-bs-target="#monthly" type="button" role="tab">Báo cáo theo tháng</button>
+		</li>
+		<li class="nav-item" role="presentation">
+			<button class="nav-link" id="dept-tab" data-bs-toggle="tab" data-bs-target="#dept" type="button" role="tab">Báo cáo theo phòng ban</button>
+		</li>
+		<li class="nav-item" role="presentation">
+			<button class="nav-link" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard" type="button" role="tab">Dashboard</button>
+		</li>
+	</ul>
+
+	<div class="tab-content border p-3" id="reportsTabContent">
+		<!-- Payslip tab -->
+		<div class="tab-pane fade show active" id="payslip" role="tabpanel">
+			<div class="row mb-2">
+				<div class="col-md-4">
+					<select id="selectEmployee" class="form-select" asp-items="@(ViewData["NhanVienList"] as SelectList)">
+						<option value="">-- Chọn nhân viên --</option>
+						@* Bạn có thể load danh sách nhân viên server-side hoặc bằng AJAX *@
+					</select>
+				</div>
+				<div class="col-md-2">
+					<input id="payslipMonth" type="number" class="form-control" placeholder="Tháng" min="1" max="12" value="@DateTime.Now.Month" />
+				</div>
+				<div class="col-md-2">
+					<input id="payslipYear" type="number" class="form-control" placeholder="Năm" value="@DateTime.Now.Year" />
+				</div>
+				<div class="col-md-4 text-end">
+					<button id="btnViewPayslip" class="btn btn-primary">Xem phiếu lương</button>
+				</div>
+			</div>
+
+			<div id="payslipResult">
+				<!-- partial payslip sẽ load vào đây (modal hoặc thẻ) -->
+			</div>
+
+			<!-- Modal để hiển thị phiếu lương -->
+			<div class="modal fade" id="payslipModal" tabindex="-1" aria-hidden="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title">Phiếu lương</h5>
+							<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+						</div>
+						<div class="modal-body" id="payslipModalBody">
+							<!-- content loaded by AJAX -->
+						</div>
+						<div class="modal-footer">
+							<button id="btnPrintPayslip" class="btn btn-success">In / Xuất PDF</button>
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Monthly report -->
+		<div class="tab-pane fade" id="monthly" role="tabpanel">
+			<div class="row mb-2">
+				<div class="col-md-2"><input id="monthReport" type="number" class="form-control" value="@DateTime.Now.Month" /></div>
+				<div class="col-md-2"><input id="yearReport" type="number" class="form-control" value="@DateTime.Now.Year" /></div>
+				<div class="col-md-8 text-end"><button id="btnLoadMonthly" class="btn btn-primary">Tải báo cáo</button></div>
+			</div>
+
+			<div id="monthlyTableWrapper">
+				<!-- Table will be filled by AJAX -->
+				<table class="table table-sm table-bordered" id="monthlyTable">
+					<thead>
+						<tr>
+							<th>MaChiTietLuong</th>
+							<th>MaNV</th>
+							<th>HoTen</th>
+							<th>LuongCoBan</th>
+							<th>PhuCap</th>
+							<th>Thuong</th>
+							<th>KhauTru</th>
+							<th>TongLuong</th>
+						</tr>
+					</thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- By Department -->
+		<div class="tab-pane fade" id="dept" role="tabpanel">
+			<div class="row mb-2">
+				<div class="col-md-3"><input id="deptMonth" type="number" class="form-control" value="@DateTime.Now.Month" /></div>
+				<div class="col-md-3"><input id="deptYear" type="number" class="form-control" value="@DateTime.Now.Year" /></div>
+				<div class="col-md-6 text-end"><button id="btnLoadDept" class="btn btn-primary">Tải theo phòng ban</button></div>
+			</div>
+
+			<div id="deptWrapper">
+				<table class="table table-sm table-bordered" id="deptTable">
+					<thead>
+						<tr><th>Phòng ban</th><th>Tổng chi phí lương</th></tr>
+					</thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- Dashboard -->
+		<div class="tab-pane fade" id="dashboard" role="tabpanel">
+			<div class="row mb-2">
+				<div class="col-md-2">
+					<input type="number" id="dashboardMonth" class="form-control" value="@DateTime.Now.Month" min="1" max="12" />
+				</div>
+				<div class="col-md-2">
+					<input type="number" id="dashboardYear" class="form-control" value="@DateTime.Now.Year" />
+				</div>
+				<div class="col-md-2">
+					<button id="btnLoadDashboard" class="btn btn-primary">Cập nhật Dashboard</button>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-md-6">
+					<h5>Số lượng nhân viên theo phòng ban</h5>
+					<canvas id="chartDept" height="200"></canvas>
+				</div>
+				<div class="col-md-6">
+					<h5>Tổng chi phí lương theo phòng ban</h5>
+					<canvas id="chartCost" height="200"></canvas>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+	<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+	<script>
+		$(function(){
+			// load employee options (simple example: you can render server-side too)
+			$.getJSON('/api/employees', function(list){ // you can provide such API
+				var sel = $('#selectEmployee');
+				list.forEach(function(e){
+					sel.append($('<option>').val(e.maNv).text(e.maNv + ' - ' + e.hoTen));
+				});
+			});
+
+			$('#btnViewPayslip').click(function(){
+				var maNv = $('#selectEmployee').val();
+				var thang = $('#payslipMonth').val();
+				var nam = $('#payslipYear').val();
+				if(!maNv){ alert('Chọn nhân viên'); return; }
+				// load partial into modal
+				$('#payslipModalBody').html('<div class="text-center py-4">Đang tải...</div>');
+				$('#payslipModal').modal('show');
+				$.get('/Reports/Payslip', { maNv: maNv, thang: thang, nam: nam })
+					.done(function(html){
+						$('#payslipModalBody').html(html);
+					})
+					.fail(function(){ $('#payslipModalBody').html('<div class="text-danger">Không tìm thấy phiếu lương</div>'); });
+			});
+
+			// Load monthly report
+			$('#btnLoadMonthly').click(function(){
+				var thang = $('#monthReport').val();
+				var nam = $('#yearReport').val();
+				$.getJSON('/Reports/MonthlyReport', { thang: thang, nam: nam })
+					.done(function(data){
+						var tbody = $('#monthlyTable tbody').empty();
+						data.forEach(function(r){
+							tbody.append('<tr><td>'+r.maChiTietLuong+'</td><td>'+r.maNv+'</td><td>'+r.hoTen+'</td><td>'+r.luongCoBan+'</td><td>'+r.phuCap+'</td><td>'+r.thuong+'</td><td>'+r.khauTru+'</td><td>'+r.tong+'</td></tr>');
+						});
+					});
+			});
+
+			// Load dept report
+			$('#btnLoadDept').click(function(){
+				var thang = $('#deptMonth').val();
+				var nam = $('#deptYear').val();
+				$.getJSON('/Reports/ByDepartment', { thang: thang, nam: nam })
+					.done(function(data){
+						var tbody = $('#deptTable tbody').empty();
+						data.forEach(function(r){
+							tbody.append('<tr><td>'+ (r.phongBan || '(Chưa xác định)') +'</td><td>'+ (r.tongChiPhi || 0) +'</td></tr>');
+						});
+					});
+			});
+
+			// Dashboard: simple example, you can adapt to real endpoints
+			function loadDashboard(thang, nam){
+			$.getJSON('/Reports/ByDepartment', { thang: thang, nam: nam })
+				.done(function(data){
+					var labels = data.map(x => x.phongBan || "(Chưa xác định)");
+					var costs = data.map(x => x.tongChiPhi);
+					var counts = data.map(x => x.soNhanVien || 0);
+
+					new Chart(document.getElementById('chartDept'), {
+						type: 'bar',
+						data: { labels: labels, datasets: [{ label: 'Số NV', data: counts }] }
+					});
+
+					new Chart(document.getElementById('chartCost'), {
+						type: 'bar',
+						data: { labels: labels, datasets: [{ label: 'Chi phí', data: costs }] }
+					});
+				});
+		}
+
+		// Nút cập nhật
+		$('#btnLoadDashboard').click(function(){
+			var thang = $('#dashboardMonth').val();
+			var nam = $('#dashboardYear').val();
+			loadDashboard(thang, nam);
+		});
+
+		// Khi load trang
+		loadDashboard(@DateTime.Now.Month, @DateTime.Now.Year);
+
+		});
+	</script>
+}

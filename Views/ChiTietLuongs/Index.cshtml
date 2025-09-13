@@ -1,0 +1,63 @@
+﻿@model IEnumerable<QuanLyLuong.Models.ChiTietLuong>
+
+@{
+    ViewData["Title"] = "Chi Tiết Lương";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-cash-coin"></i> Danh sách Chi Tiết Lương
+        </h2>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Thêm Chi Tiết Lương
+        </a>
+    </div>
+
+    <table class="table table-hover table-bordered align-middle shadow-sm rounded">
+        <thead class="table-primary text-center">
+            <tr>
+                <th>Mã CT Lương</th>
+                <th>Mã Bảng Lương</th>
+                <th>Mã NV</th>
+                <th>Lương Cơ Bản</th>
+                <th>Thưởng</th>
+                <th>Phụ Cấp</th>
+                <th>Khấu Trừ BHXH</th>
+                <th>Khấu Trừ Thuế TNCN</th>
+                <th class="text-success">Tổng Lương</th>
+                <th>Thao Tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-center fw-bold">@item.MaChiTietLuong</td>
+                    <td class="text-center">@item.MaBangLuong</td>
+                    <td>@item.MaNv - @item.NhanVien.HoTen</td>
+                    <td>@string.Format("{0:N0} VNĐ", item.LuongCoBan)</td>
+                    <td>@string.Format("{0:N0} VNĐ", item.Thuong ?? 0)</td>
+                    <td>@string.Format("{0:N0} VNĐ", item.PhuCap ?? 0)</td>
+                    <td>@string.Format("{0:N0} VNĐ", item.KhauTruBhxh ?? 0)</td>
+                    <td>@string.Format("{0:N0} VNĐ", item.KhauTruThueTncn ?? 0)</td>
+                    <td class="fw-bold text-success">@string.Format("{0:N0} VNĐ", item.TongLuong)</td>
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-1">
+                            <a asp-action="Edit" asp-route-id="@item.MaChiTietLuong" class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil-square"></i> Sửa
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.MaChiTietLuong" class="btn btn-sm btn-info text-white">
+                                <i class="bi bi-eye-fill"></i> Xem
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.MaChiTietLuong" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash3-fill"></i> Xóa
+                            </a>
+                        </div>
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
